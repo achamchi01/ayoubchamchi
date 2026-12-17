@@ -9,24 +9,24 @@ const config: Config = {
     theme: {
         extend: {
             boxShadow: {
-                glow: '0 30px 80px rgba(15, 23, 42, 0.18)',
+                glow: '0 30px 80px rgba(0, 0, 0, 0.45)',
             },
             colors: {
                 brand: {
-                    50: '#f7f2ff',
-                    100: '#ece3ff',
-                    200: '#d9c4ff',
-                    300: '#c59cff',
-                    400: '#a569ff',
-                    500: '#8c3bff',
-                    600: '#7422d5',
-                    700: '#5d1aab',
-                    800: '#4e158b',
-                    900: '#401470',
+                    50: '#eefbf8',
+                    100: '#d4f5ee',
+                    200: '#acebde',
+                    300: '#75dcc9',
+                    400: '#3bc5ac',
+                    500: '#26ab94',
+                    600: '#1c8a78',
+                    700: '#1a6f62',
+                    800: '#19584f',
+                    900: '#174942',
                 },
             },
             backgroundImage: {
-                radial: 'radial-gradient(circle at top, rgba(140,59,255,0.16), transparent 40%), radial-gradient(circle at 100% 25%, rgba(56,189,248,0.12), transparent 25%)',
+                radial: 'radial-gradient(circle at top, rgba(59,197,172,0.16), transparent 42%), radial-gradient(circle at 100% 25%, rgba(117,220,201,0.08), transparent 28%)',
             },
         },
     },

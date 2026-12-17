@@ -6,7 +6,7 @@ import { SectionHeading } from './SectionHeading';
 import { ProjectCard } from './ProjectCard';
 import { projects } from '../lib/data';
 
-const filters = ['All', 'Laravel', 'Angular', 'Next.js', 'TypeScript', 'WordPress', 'WooCommerce', 'PHP'];
+const filters = ['All', 'SEO', 'Meta Ads', 'Laravel', 'Angular', 'Next.js', 'TypeScript', 'WordPress', 'WooCommerce'];
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -17,20 +17,21 @@ export function ProjectsSection() {
   }, [activeFilter]);
 
   return (
-    <section id="projects" className="space-y-10">
+    <section id="projects" className="scroll-mt-24 space-y-8 sm:space-y-10">
       <SectionHeading title="Featured Projects" description="Premium case studies with business impact, modern UX, and scalable architectures." />
-      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="flex flex-wrap gap-3">
+      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="flex flex-wrap gap-2.5 sm:gap-3">
         {filters.map((filter) => (
           <button
             key={filter}
+            type="button"
             onClick={() => setActiveFilter(filter)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition ${activeFilter === filter ? 'border-brand-400 bg-brand-500/15 text-white' : 'border-white/10 text-slate-300 hover:border-white/20 hover:text-white'}`}
+            className={`rounded-full border px-4 py-2 text-xs font-medium transition sm:text-sm ${activeFilter === filter ? 'border-brand-400 bg-brand-400/15 text-brand-200' : 'border-white/10 text-zinc-300 hover:border-white/25 hover:text-white'}`}
           >
             {filter}
           </button>
         ))}
       </motion.div>
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {filteredProjects.map((project) => (
           <ProjectCard key={project.title} {...project} />
         ))}

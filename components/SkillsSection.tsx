@@ -6,22 +6,39 @@ import { skills } from '../lib/data';
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="space-y-10">
-      <SectionHeading title="Skills" description="Core technologies and tools used to design scalable software systems and delightful digital experiences." />
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <section id="skills" className="scroll-mt-24 space-y-8 sm:space-y-10">
+      <SectionHeading
+        title="Skills"
+        description="Core engineering stack, cloud infrastructure, and digital growth capabilities."
+      />
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="card-surface divide-y divide-white/10 rounded-3xl border border-white/10 px-6 shadow-glow sm:rounded-[2rem] sm:px-10"
+      >
         {Object.entries(skills).map(([category, items]) => (
-          <motion.div key={category} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.05 }} className="card-surface rounded-[2rem] border border-white/10 p-8 shadow-glow">
-            <p className="text-sm uppercase tracking-[0.28em] text-slate-400">{category}</p>
-            <div className="mt-6 grid gap-3">
+          <div
+            key={category}
+            className="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-8 sm:py-6"
+          >
+            <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-brand-400 sm:w-52">
+              {category}
+            </h3>
+            <div className="flex flex-wrap gap-2">
               {(items as string[]).map((item) => (
-                <span key={item} className="inline-flex items-center rounded-2xl bg-slate-950/70 px-4 py-2 text-sm text-slate-200 ring-1 ring-white/5">
+                <span
+                  key={item}
+                  className="inline-flex items-center rounded-lg border border-white/10 bg-zinc-950/75 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-brand-400/40 hover:text-white sm:text-sm"
+                >
                   {item}
                 </span>
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
